@@ -37,6 +37,10 @@ class Persona extends Model
         return $this->belongsTo(User::class, 'actualizado_por');
     }
 
+    public function aportaciones()
+{
+    return $this->hasMany(Aportacion::class, 'id_persona');
+}
     protected static function booted()
     {
         static::creating(function ($persona) {
